@@ -1,0 +1,42 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+*.whl
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# OS
+.DS_Store
+Thumbs.db
+
+# OVOS/Mycroft cache
+.cache/
+mycroft/
+*.log
+
+# Qwen
+.qwen/
+
+# Database (optional - bisa besar)
+# bootstrap.json
+
+# Scripts
+run_ovos.sh
+run-gui.sh

@@ -17,7 +17,7 @@ setup(
     package_data={'skill_trve_kvlt': ['locale/*', 'ui/*', 'res/*']},
     packages=['skill_trve_kvlt'],
     include_package_data=True,
-    install_requires=["ovos_workshop~=0.0.5a1"],
+    install_requires=["ovos_workshop>=0.0.5a1"],
     keywords='ovos skill plugin',
     entry_points={'ovos.plugin.skill': PLUGIN_ENTRY_POINT}
 )
