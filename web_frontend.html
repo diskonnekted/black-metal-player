@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎸 Black Metal Player</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0a0a0a 0%, #1a1a1a 100%);
+            color: #E0E0E0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .header {
+            text-align: center;
+            padding: 30px 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 2.5em;
+            color: #DC143C;
+            text-shadow: 0 0 20px rgba(220, 20, 60, 0.5);
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #A0A0A0;
+            font-size: 1.1em;
+        }
+
+        .search-box {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 30px;
+        }
+
+        .search-input-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .search-input-group input {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            background: #2a2a2a;
+            border: 2px solid #444;
+            border-radius: 8px;
+            color: #E0E0E0;
+            font-size: 16px;
+        }
+
+        .search-input-group input:focus {
+            outline: none;
+            border-color: #DC143C;
+        }
+
+        .btn {
+            padding: 15px 25px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8B0000, #DC143C);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #DC143C, #FF4500);
+            transform: translateY(-2px);
+        }
+
+        .btn-mix {
+            background: linear-gradient(135deg, #228B22, #32CD32);
+            color: white;
+            width: 100%;
+            margin-bottom: 30px;
+        }
+
+        .btn-mix:hover {
+            background: linear-gradient(135deg, #32CD32, #228B22);
+            transform: translateY(-2px);
+        }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #FFD700;
+            font-size: 1.2em;
+            display: none;
+        }
+
+        .loading.active {
+            display: block;
+        }
+
+        .results {
+            display: grid;
+            gap: 15px;
+        }
+
+        .track-card {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 15px;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .track-card:hover {
+            border-color: #DC143C;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 20px rgba(220, 20, 60, 0.3);
+        }
+
+        .track-title {
+            font-size: 1.1em;
+            font-weight: bold;
+            color: #E0E0E0;
+            margin-bottom: 10px;
+        }
+
+        .track-url {
+            font-size: 0.9em;
+            color: #A0A0A0;
+            word-break: break-all;
+            margin-bottom: 10px;
+        }
+
+        .track-score {
+            display: inline-block;
+            background: #FFD700;
+            color: #0a0a0a;
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-weight: bold;
+            font-size: 0.9em;
+        }
+
+        .stats {
+            background: #1a1a1a;
+            border: 2px solid #333;
+            border-radius: 12px;
+            padding: 20px;
+            margin-top: 30px;
+        }
+
+        .stats h3 {
+            color: #FFD700;
+            margin-bottom: 15px;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 15px;
+            background: #2a2a2a;
+            border-radius: 8px;
+        }
+
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #DC143C;
+        }
+
+        .stat-label {
+            color: #A0A0A0;
+            font-size: 0.9em;
+            margin-top: 5px;
+        }
+
+        .no-results {
+            text-align: center;
+            padding: 40px;
+            color: #A0A0A0;
+            font-size: 1.1em;
+        }
+
+        .server-config {
+            background: #2a2a2a;
+            border: 2px solid #444;
+            border-radius: 8px;
+            padding: 15px;
+            margin-bottom: 30px;
+        }
+
+        .server-config label {
+            display: block;
+            color: #A0A0A0;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+        }
+
+        .server-config input {
+            width: 100%;
+            padding: 12px;
+            background: #1a1a1a;
+            border: 2px solid #444;
+            border-radius: 6px;
+            color: #E0E0E0;
+            font-size: 14px;
+        }
+
+        @media (max-width: 600px) {
+            .header h1 {
+                font-size: 2em;
+            }
+
+            .search-input-group {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <div class="header">
+            <h1>🎸 BLACK METAL</h1>
+            <p>7,200+ Tracks • Search • Play • Discover</p>
+        </div>
+
+        <!-- Server Configuration -->
+        <div class="server-config">
+            <label>🌐 API Server URL (default: http://localhost:5000)</label>
+            <input type="text" id="serverUrl" value="http://localhost:5000" placeholder="http://your-server-ip:5000">
+        </div>
+
+        <!-- Search Box -->
+        <div class="search-box">
+            <div class="search-input-group">
+                <input type="text" id="searchInput" placeholder="Search: burzum, mayhem, darkthrone..." 
+                       onkeypress="if(event.key === 'Enter') searchTracks()">
+                <button class="btn btn-primary" onclick="searchTracks()">🔍 Search</button>
+            </div>
+        </div>
+
+        <!-- Mix Button -->
+        <button class="btn btn-mix" onclick="generateMix()">🔀 Generate Random Mix (50 Tracks)</button>
+
+        <!-- Loading -->
+        <div class="loading" id="loading">
+            ⏳ Loading...
+        </div>
+
+        <!-- Results -->
+        <div class="results" id="results"></div>
+
+        <!-- Stats -->
+        <div class="stats" id="stats"></div>
+    </div>
+
+    <script>
+        // Get server URL from input
+        function getServerUrl() {
+            return document.getElementById('serverUrl').value.replace(/\/$/, '');
+        }
+
+        // Show loading
+        function showLoading() {
+            document.getElementById('loading').classList.add('active');
+            document.getElementById('results').innerHTML = '';
+        }
+
+        // Hide loading
+        function hideLoading() {
+            document.getElementById('loading').classList.remove('active');
+        }
+
+        // Search tracks
+        async function searchTracks() {
+            const query = document.getElementById('searchInput').value.trim();
+            if (!query) {
+                alert('Please enter a search query');
+                return;
+            }
+
+            showLoading();
+
+            try {
+                const response = await fetch(`${getServerUrl()}/search?query=${encodeURIComponent(query)}`);
+                const data = await response.json();
+
+                hideLoading();
+
+                if (data.results && data.results.length > 0) {
+                    displayResults(data.results);
+                } else {
+                    document.getElementById('results').innerHTML = 
+                        '<div class="no-results">❌ No tracks found. Try a different search term.</div>';
+                }
+            } catch (error) {
+                hideLoading();
+                document.getElementById('results').innerHTML = 
+                    `<div class="no-results">❌ Error: Cannot connect to server<br><small>${error.message}</small><br><br>
+                     Make sure API server is running and URL is correct</div>`;
+            }
+        }
+
+        // Generate mix
+        async function generateMix() {
+            showLoading();
+
+            try {
+                const response = await fetch(`${getServerUrl()}/mix?count=50`);
+                const data = await response.json();
+
+                hideLoading();
+
+                if (data.tracks && data.tracks.length > 0) {
+                    document.getElementById('searchInput').value = '';
+                    displayResults(data.tracks, data.title);
+                } else {
+                    hideLoading();
+                    document.getElementById('results').innerHTML = 
+                        '<div class="no-results">❌ Failed to generate mix</div>';
+                }
+            } catch (error) {
+                hideLoading();
+                document.getElementById('results').innerHTML = 
+                    `<div class="no-results">❌ Error: Cannot connect to server<br><small>${error.message}</small></div>`;
+            }
+        }
+
+        // Display results
+        function displayResults(tracks, title = null) {
+            const resultsDiv = document.getElementById('results');
+            
+            let html = '';
+            if (title) {
+                html += `<h2 style="color: #FFD700; margin-bottom: 20px;">${title}</h2>`;
+            }
+
+            html += `<p style="color: #A0A0A0; margin-bottom: 20px;">${tracks.length} tracks found</p>`;
+
+            tracks.forEach(track => {
+                html += `
+                    <div class="track-card" onclick="openTrack('${track.url}')">
+                        <div class="track-title">${track.title}</div>
+                        <div class="track-url">${track.url}</div>
+                        <span class="track-score">Score: ${track.match_confidence}</span>
+                    </div>
+                `;
+            });
+
+            resultsDiv.innerHTML = html;
+        }
+
+        // Open track in YouTube
+        function openTrack(url) {
+            if (url) {
+                window.open(url, '_blank');
+            }
+        }
+
+        // Load database info on page load
+        async function loadStats() {
+            try {
+                const response = await fetch(`${getServerUrl()}/info`);
+                const data = await response.json();
+
+                const statsDiv = document.getElementById('stats');
+                statsDiv.innerHTML = `
+                    <h3>📊 Database Information</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <div class="stat-number">${data.total_tracks.toLocaleString()}</div>
+                            <div class="stat-label">Total Tracks</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">${data.unique_artists.toLocaleString()}</div>
+                            <div class="stat-label">Artists</div>
+                        </div>
+                        <div class="stat-item">
+                            <div class="stat-number">${data.database_size_mb} MB</div>
+                            <div class="stat-label">Database Size</div>
+                        </div>
+                    </div>
+                    <p style="color: #A0A0A0; margin-top: 15px; font-size: 0.9em;">
+                        Sample Artists: ${data.sample_artists.slice(0, 20).join(', ')}...
+                    </p>
+                `;
+            } catch (error) {
+                // Stats failed to load, ignore
+            }
+        }
+
+        // Load stats on page load
+        loadStats();
+    </script>
+</body>
+</html>

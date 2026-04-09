@@ -14,13 +14,13 @@ from functools import wraps
 # Add parent directory to path
 sys.path.insert(0, os.path.dirname(__file__))
 
-from flask import Flask, jsonify, request, send_from_directory
+from flask import Flask, jsonify, request, send_from_directory, send_file
 from ovos_utils.fakebus import FakeBus
 from ovos_utils.ocp import MediaType
 from __init__ import BlackMetalSkill
 
 # Initialize Flask app
-app = Flask(__name__, static_folder='res', static_url_path='/static')
+app = Flask(__name__, static_folder='.', static_url_path='')
 
 # Global skill instance
 skill_instance = None
@@ -49,24 +49,8 @@ def format_track(track):
 
 @app.route('/')
 def index():
-    """API documentation"""
-    return jsonify({
-        "name": "Black Metal Music Catalog API",
-        "version": "0.0.1",
-        "description": "Search and browse 7,200+ Black Metal tracks",
-        "endpoints": {
-            "GET /search?query=<query>&type=<type>": "Search for tracks",
-            "GET /mix?count=<count>": "Generate random playlist",
-            "GET /info": "Get database information",
-            "GET /health": "Health check"
-        },
-        "examples": {
-            "search_artist": "/search?query=burzum&type=artist",
-            "search_album": "/search?query=filosofem&type=album",
-            "search_song": "/search?query=dunkelheit&type=song",
-            "generate_mix": "/mix?count=50"
-        }
-    })
+    """Serve web frontend"""
+    return send_file('web_frontend.html')
 
 
 @app.route('/health')
